@@ -18,3 +18,6 @@ The build artifact is named `CloseAll-Lite-deb`.
 
 ## Important
 This is an initial community rebuild based on the supplied CloseAll package behavior and public project structure. It has not yet been runtime-tested on an iPad. SpringBoard private APIs can differ between iOS versions; install only after reviewing the build and keep a way to disable the tweak if SpringBoard becomes unstable.
+
+
+Build workflow is configured in `.github/workflows/build.yml` and runs on pushes to `main`.
