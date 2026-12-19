@@ -1,16 +1,22 @@
 #import "Tweak.h"
 
+// thanks Dave for QuitAll - https://github.com/vanwijkdave/QuitAll/blob/master/Tweak/quitm.x
 @implementation CloseAllManager
+-(void)clearApp:(SBAppLayout *)item switcher:(SBMainSwitcherControllerCoordinator *)switcher excludeList:(NSArray *)excluded {
+    NSString *bundleID;
 
-// No Now Playing checks or media-app exclusions: every switcher card is eligible.
-- (void)clearApp:(SBAppLayout *)layout switcher:(id)switcher {
-    NSArray *displayItems = [layout allItems];
-    if (displayItems.count == 0) return;
+    NSArray *arr = [item allItems];
+    SBDisplayItem *itemz = arr[0];
+    bundleID = itemz.bundleIdentifier;
 
-    for (SBDisplayItem *displayItem in displayItems) {
-        NSString *bundleID = displayItem.bundleIdentifier;
-        if (bundleID.length == 0) continue;
-        [switcher _deleteAppLayoutsMatchingBundleIdentifier:bundleID];
+    NSString *nowPlayingID = [[[%c(SBMediaController) sharedInstance] nowPlayingApplication] bundleIdentifier];
+
+    if (bundleID != NULL && ![excluded containsObject:bundleID] && ![bundleID isEqualToString: nowPlayingID]) {
+        if (@available(iOS 16.0, *)) {
+            if ([NSStringFromClass([switcher class]) isEqualToString:@"SBMainSwitcherControllerCoordinator"]) [switcher _deleteAppLayoutsMatchingBundleIdentifier:bundleID];
+        } else {
+            if ([NSStringFromClass([switcher class]) isEqualToString:@"SBMainSwitcherViewController"]) [switcher _deleteAppLayoutsMatchingBundleIdentifier:bundleID];
+        }
     }
 }
 @end
