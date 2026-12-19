@@ -28,6 +28,10 @@ jobs:
           git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
           rm -rf "$HOME/theos/sdks"
           git clone --depth=1 https://github.com/theos/sdks.git "$HOME/theos/sdks"
+          sudo apt-get install -y libtinfo6
+          curl -fsSL "https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-$(uname -m).tar.xz" | tar -xJvf - -C "$HOME/theos/toolchain/"
+          test -x "$HOME/theos/toolchain/linux/iphone/bin/clang"
+          test -x "$HOME/theos/toolchain/linux/iphone/bin/clang++"
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
 
       - name: Build rootless package
