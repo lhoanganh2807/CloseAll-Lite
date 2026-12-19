@@ -319,19 +319,3 @@
     if (arg1 != nil) [[NSNotificationCenter defaultCenter] postNotificationName:@"CloseAllSwitcherNowPlayingChanged" object:nil];
 }
 %end
-
-
-// Set scale of card smaller and move icon/title over to fit the lock
-%hook SBAppSwitcherSettings
-- (double)deckSwitcherPageScale {
-    double origValue = %orig;
-    if ([UIScreen mainScreen].nativeBounds.size.width <= 750) return origValue * 0.87;
-    return origValue * 0.97;
-}
-
--(double)spacingBetweenLeadingEdgeAndIcon {
-    double spacing = %orig;
-    spacing = spacing+30;
-    return spacing;
-}
-%end
