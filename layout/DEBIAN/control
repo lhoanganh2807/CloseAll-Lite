@@ -1,8 +1,8 @@
 Package: com.nahtedetihw.closeall
 Name: CloseAll Lite
-Version: 1.1.0
+Version: 1.1.1
 Architecture: iphoneos-arm64
-Description: Close all App Switcher apps without media locking or lock badges.
+Description: Close All with background app lock and media protection logic; lock badge hidden.
 Maintainer: Hoang Anh
 Author: Based on the CloseAll open-source project
 Section: Tweaks
