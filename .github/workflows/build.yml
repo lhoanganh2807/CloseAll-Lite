@@ -10,21 +10,21 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Install build dependencies
         run: |
-          brew update
-          brew install ldid
+          sudo apt-get update
+          sudo apt-get install -y clang make perl libio-socket-ssl-perl libssl-dev fakeroot dpkg-dev ldid
 
       - name: Install Theos
         run: |
           git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
-          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
           git clone https://github.com/theos/sdks.git "$HOME/theos/sdks"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
 
       - name: Build rootless package
         run: |
